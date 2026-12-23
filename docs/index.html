@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1d2438" />
+    <meta name="apple-mobile-web-app-title" content="Home" />
+    <title>Home</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script type="importmap">
+      {
+        "imports": {
+          "firebase/app": "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js",
+          "firebase/auth": "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js",
+          "firebase/firestore": "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-lite.js"
+        }
+      }
+    </script>
+    <script type="module" src="app.js?v=6"></script>
+  </head>
+  <body>
+    <main>
+      <div role="status">
+        <h1 id="heading">One moment…</h1>
+        <p id="detail" hidden></p>
+      </div>
+      <section id="puzzle" hidden>
+        <h2>Today’s puzzle</h2>
+        <p id="question"></p>
+        <details id="reveal">
+          <summary>Reveal answer</summary>
+          <p id="answer"></p>
+          <p id="why"></p>
+        </details>
+      </section>
+      <div>
+        <button id="action" type="button" hidden></button>
+        <p id="problem" role="alert" hidden></p>
+      </div>
+      <p id="note" class="note" hidden></p>
+      <section id="log" hidden>
+        <h2>Log</h2>
+        <ul id="days"></ul>
+      </section>
+      <button id="signout" type="button" class="link" hidden>Sign out</button>
+      <noscript>This page needs JavaScript.</noscript>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+// A copy of the live rules with example addresses. The real ones exist only in
+// Firebase console → Firestore Database → Rules. Do not save real addresses here.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedGoogle() {
+      return request.auth != null && request.auth.token.email_verified == true && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function writer() {
+      return verifiedGoogle() && request.auth.token.email == 'button@example.com';
+    }
+    function admin() {
+      return verifiedGoogle() && request.auth.token.email == 'status@example.com';
+    }
+    // The server's own time, plus the phone's time zone when it has one.
+    function validTap() { let d = request.resource.data; return d.keys().hasOnly(['checkedAt', 'timeZone']) && d.checkedAt == request.time && (!('timeZone' in d) || (d.timeZone is string && d.timeZone.size() <= 64)); }
+    // The access documents never hold data: being allowed to read one tells the
+    // page which view to show.
+    match /access/writer {
+      allow get: if writer();
+    }
+    match /access/admin {
+      allow get: if admin();
+    }
+    // The latest tap, stamped with the server's own time.
+    match /checkin/latest {
+      allow get: if writer() || admin();
+      allow create, update: if writer() && validTap();
+    }
+    // Every tap. Both accounts can read it; nobody can edit or delete it.
+    match /log/{entry} { allow get, list: if writer() || admin(); allow create: if writer() && validTap(); }
+    // Each tap records the button account's IP address; only the admin can read these.
+    match /signins/{entry} {
+      allow get, list: if admin();
+      allow create: if writer() && request.resource.data.keys().hasOnly(['at', 'ip', 'tz']) && request.resource.data.at == request.time && request.resource.data.ip is string;
+    }
+  }
+}
